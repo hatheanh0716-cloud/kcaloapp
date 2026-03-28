@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kcalo - Tính Toán Calo & Thực Đơn</title>
+  <meta name="description" content="Ứng dụng tính toán TDEE và gợi ý thực đơn tăng/giảm cân với giao diện hiện đại.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Animated Background Orbs -->
+  <div class="background-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <main class="container">
+    <header class="app-header">
+      <h1>Kcalo<span>.</span></h1>
+      <p>Khám phá nhu cầu năng lượng và thực đơn hoàn hảo cho cơ thể bạn.</p>
+    </header>
+
+    <div class="app-grid">
+      <!-- INPUT FORM -->
+      <section class="glass-card form-section">
+        <h2>Nhập Thông Tin</h2>
+        <form id="calorie-form">
+          <div class="form-group gender-toggle">
+            <label class="radio-label">
+              <input type="radio" name="gender" value="male" checked>
+              <div class="radio-box">Nam</div>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="gender" value="female">
+              <div class="radio-box">Nữ</div>
+            </label>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="age">Tuổi (năm)</label>
+              <input type="number" id="age" placeholder="VD: 25" required min="10" max="100">
+            </div>
+            <div class="form-group">
+              <label for="height">Chiều cao (cm)</label>
+              <input type="number" id="height" placeholder="VD: 170" required min="100" max="250">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="weight">Cân nặng (kg)</label>
+            <input type="number" id="weight" placeholder="VD: 65" required min="30" max="250" step="0.1">
+          </div>
+
+          <div class="form-group">
+            <label for="activity">Mức độ hoạt động</label>
+            <div class="select-wrapper">
+              <select id="activity" required>
+                <option value="1.2">Ít vận động (Việc văn phòng, không tập thể dục)</option>
+                <option value="1.375">Hoạt động nhẹ (Tập nhẹ 1-3 ngày/tuần)</option>
+                <option value="1.55" selected>Hoạt động vừa (Tập vừa 3-5 ngày/tuần)</option>
+                <option value="1.725">Hoạt động nhiều (Tập nặng 6-7 ngày/tuần)</option>
+                <option value="1.9">Hoạt động rất nhiều (Vận động viên, lao động nặng)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="goal">Mục tiêu của bạn</label>
+            <div class="select-wrapper">
+              <select id="goal" required>
+                <option value="lose">Giảm cân (-500 kcal)</option>
+                <option value="maintain" selected>Duy trì cân nặng (Không đổi)</option>
+                <option value="gain">Tăng cân (+500 kcal)</option>
+              </select>
+            </div>
+          </div>
+
+          <button type="submit" class="primary-btn">
+            Tạo Kế Hoạch <span>🚀</span>
+          </button>
+        </form>
+      </section>
+
+      <!-- RESULTS SECTION -->
+      <section class="glass-card result-wrapper">
+        <div id="placeholder-section" class="placeholder">
+          <div class="icon-pulse">✨</div>
+          <h3>Chưa Có Dữ Liệu</h3>
+          <p>Hãy điền thông tin bên trái để hệ thống tính toán lượng Calo và thiết kế thực đơn cho bạn.</p>
+        </div>
+
+        <div id="results-section" class="results fade-hidden">
+          <h2>Kết Quả Của Bạn</h2>
+          
+          <div class="calorie-highlight">
+            <div class="tdee-box">
+              <p>Mức giữ cân (TDEE)</p>
+              <h3 id="tdee-result">0 <small>kcal</small></h3>
+            </div>
+            <div class="target-box">
+              <p>Mục tiêu mỗi ngày</p>
+              <h3 id="target-result" class="gradient-text">0 <small>kcal</small></h3>
+            </div>
+          </div>
+
+          <div class="macros-grid">
+            <div class="macro-card protein">
+              <div class="macro-icon">🥩</div>
+              <div class="macro-info">
+                <span>Protein</span>
+                <strong id="protein-result">0g</strong>
+              </div>
+            </div>
+            <div class="macro-card carbs">
+              <div class="macro-icon">🍚</div>
+              <div class="macro-info">
+                <span>Carbs</span>
+                <strong id="carbs-result">0g</strong>
+              </div>
+            </div>
+            <div class="macro-card fats">
+              <div class="macro-icon">🥑</div>
+              <div class="macro-info">
+                <span>Fats</span>
+                <strong id="fat-result">0g</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="meal-plan">
+            <h3>Gợi Ý Thực Đơn (<span id="plan-goal-text">Duy trì</span>)</h3>
+            <div class="meal-list">
+              <div class="meal-item">
+                <div class="meal-emoji">🍳</div>
+                <div class="meal-content">
+                  <h4>Bữa Sáng (25%)</h4>
+                  <p id="meal-bf-desc">Gợi ý: Trứng luộc, bánh mì đen, salad</p>
+                </div>
+                <div class="meal-cal" id="meal-bf-cal">0 kcal</div>
+              </div>
+              <div class="meal-item">
+                <div class="meal-emoji">🥗</div>
+                <div class="meal-content">
+                  <h4>Bữa Trưa (35%)</h4>
+                  <p id="meal-lu-desc">Gợi ý: Ức gà áp chảo, cơm gạo lứt, rau luộc</p>
+                </div>
+                <div class="meal-cal" id="meal-lu-cal">0 kcal</div>
+              </div>
+              <div class="meal-item">
+                <div class="meal-emoji">🍲</div>
+                <div class="meal-content">
+                  <h4>Bữa Tối (30%)</h4>
+                  <p id="meal-dn-desc">Gợi ý: Cá hồi nướng, khoai lang củ, canh rau</p>
+                </div>
+                <div class="meal-cal" id="meal-dn-cal">0 kcal</div>
+              </div>
+              <div class="meal-item">
+                <div class="meal-emoji">🍎</div>
+                <div class="meal-content">
+                  <h4>Bữa Phụ (10%)</h4>
+                  <p id="meal-sn-desc">Gợi ý: Táo, các loại hạt (hạnh nhân, óc chó) hoặc Whey Protein</p>
+                </div>
+                <div class="meal-cal" id="meal-sn-cal">0 kcal</div>
+              </div>
+            </div>
+          </div>
+          
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
